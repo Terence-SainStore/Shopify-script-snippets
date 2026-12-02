@@ -42,31 +42,36 @@ git clone <本仓库地址> Shopify-script-snippets
 ```text
 Shopify-script-snippets/
 ├── _template.js                 # 以下划线开头 → SnippetBox 忽略
-├── shopify/                     # 通用 Shopify 调试
-│   ├── info/
-│   ├── cart/
-│   ├── product/
-│   ├── theme/
-│   ├── analytics/               # meta-pixels / datalayer-peek
-│   └── utils/
-└── shokz/                       # Shokz 业务专用
-    └── free-gift-rules.js
+└── shopify/
+    ├── info/                    # site-info / query-string / structured-data
+    ├── cart/                    # cart-info
+    ├── product/                 # product-info
+    ├── theme/                   # section-inspector
+    ├── analytics/               # meta-pixels / datalayer-peek
+    └── utils/                   # clear-storage / design-mode / unlock-copy /
+                                 # outline-layout / z-index-stack / broken-images /
+                                 # find-dom
 ```
 
 - 递归扫描全部 `.js`
-- 子目录路径作为分类（SnippetBox 侧边栏里会显示为 `shopify/cart`、`shokz` 等）
+- 子目录路径作为分类（SnippetBox 侧边栏里会显示为 `shopify/cart`、`shopify/utils` 等）
 
 ## 脚本一览
 
 | 分类 | 脚本 | 用途 |
 |------|------|------|
-| shopify/info | `site-info` | 店铺 / 主题 / 市场 / 页面 / App 总览 |
-| shopify/cart | `cart-info` | 购物车摘要、行项目、清空 / 改数量 |
+| shopify/info | `site-info` | 店铺 / 主题 / 市场 / 页面 / 购物车 / 常见 App |
+| shopify/info | `query-string` | 可视化 URL query（含重复 key、空值、hash），可增删改并应用到地址栏 |
+| shopify/info | `structured-data` | 提取 JSON-LD / Open Graph / Twitter 结构化数据 |
+| shopify/cart | `cart-info` | 购物车摘要、行项目、折扣与金额；可清空 / 改数量 |
 | shopify/product | `product-info` | 商品与变体、选中状态、价格库存 |
 | shopify/theme | `section-inspector` | 列出 Section，点击定位高亮 |
 | shopify/utils | `clear-storage` | 清理 localStorage / sessionStorage / Cookie |
-| shopify/utils | `outline-layout` | 布局描边，排查溢出 / Section 轮廓 |
+| shopify/utils | `design-mode` | 一键 designMode，拦截链接跳转与点击冒泡 |
+| shopify/utils | `unlock-copy` | 绕过禁选中 / 禁复制 / 禁右键 |
+| shopify/utils | `outline-layout` | 布局描边，排查溢出 / 重叠 / 意外宽高 |
+| shopify/utils | `z-index-stack` | 高 z-index 层叠列表，点击定位 / 贴标签 |
 | shopify/utils | `broken-images` | 高亮破图 / 空 src / 懒加载未就绪 |
+| shopify/utils | `find-dom` | CSS 选择器 / 点选查找 DOM；完整 handler 源码；自动 CDP 拉取原生 click 监听（需 SnippetBox ≥1.3.0） |
 | shopify/analytics | `meta-pixels` | 检测 GTM / GA4 / Meta / TikTok / Klaviyo 等 |
 | shopify/analytics | `datalayer-peek` | 查看 dataLayer 最近事件，可监听 push |
-| shokz | `free-gift-rules` | 可视化 `#FreeGiftConfig` 买赠规则，对照购物车命中 |
