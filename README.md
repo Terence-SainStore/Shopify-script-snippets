@@ -50,7 +50,7 @@ Shopify-script-snippets/
     ├── analytics/               # meta-pixels / datalayer-peek
     └── utils/                   # clear-storage / design-mode / unlock-copy /
                                  # outline-layout / z-index-stack / broken-images /
-                                 # find-dom
+                                 # find-dom / klaviyo-check
 ```
 
 - 递归扫描全部 `.js`
@@ -73,5 +73,6 @@ Shopify-script-snippets/
 | shopify/utils | `z-index-stack` | 高 z-index 层叠列表，点击定位 / 贴标签 |
 | shopify/utils | `broken-images` | 高亮破图 / 空 src / 懒加载未就绪 |
 | shopify/utils | `find-dom` | CSS 选择器 / 点选查找 DOM；完整 handler 源码；自动 CDP 拉取原生 click 监听（需 SnippetBox ≥1.3.0） |
+| shopify/utils | `klaviyo-check` | 扫描页面 Klaviyo SDK、嵌入表单、弹窗触发、BIS、Cookie 同意 |
 | shopify/analytics | `meta-pixels` | 检测 GTM / GA4 / Meta / TikTok / Klaviyo 等 |
 | shopify/analytics | `datalayer-peek` | 查看 dataLayer 最近事件，可监听 push |
